@@ -212,6 +212,22 @@ def build_chat_prompt(tokenizer, instruction):
     ]
     return tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
 
-# Step 20 - generate_reply (not yet solved)
-# TODO: implement
+# Step 20 - generate_reply
+def generate_reply(model, tokenizer, prompt, max_new_tokens=32):
+    """Greedy-generate a reply for `prompt` and return the decoded text."""
+    # TODO: tokenize prompt, run model.generate with do_sample=False, decode new tokens only
+    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=max_new_tokens,
+        do_sample=False
+    )
+
+    prompt_len = inputs["input_ids"].shape[1]
+    new_tokens = outputs[0][prompt_len:]
+
+    return tokenizer.decode(
+        new_tokens,
+        skip_special_tokens=True
+    )
 
