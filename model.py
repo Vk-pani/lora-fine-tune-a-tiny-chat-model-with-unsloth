@@ -17,8 +17,15 @@ def load_base_model_and_tokenizer(model_name='unsloth/Qwen2.5-0.5B-Instruct-bnb-
     from unsloth import FastLanguageModel
     return FastLanguageModel.from_pretrained(model_name=model_name, max_seq_length=max_seq_length, load_in_4bit=True)
 
-# Step 2 - count_total_parameters (not yet solved)
-# TODO: implement
+# Step 2 - count_total_parameters
+def count_total_parameters(model):
+    """Return the total number of parameters in `model` as a Python int."""
+    # TODO: sum p.numel() over every parameter tensor in the module
+    total = 0
+    for p in model.parameters():
+        total += p.numel()
+    
+    return total
 
 # Step 3 - is_model_4bit_quantized (not yet solved)
 # TODO: implement
