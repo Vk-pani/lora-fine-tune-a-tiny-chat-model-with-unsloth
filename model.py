@@ -86,8 +86,36 @@ def trainable_fraction(trainable_count, total_count):
     # TODO: return the fraction of parameters that are trainable.
     return float(trainable_count/total_count)
 
-# Step 9 - build_instruction_examples (not yet solved)
-# TODO: implement
+# Step 9 - build_instruction_examples
+def build_instruction_examples():
+    """Return a small list of {'instruction', 'response'} dicts for SFT."""
+    # TODO: return a tiny hand-written list of instruction/response example dicts.
+    return [
+        {
+            "instruction": "I have too many tasks today",
+            "response": "Start by listing your tasks and prioritizing the most important ones. Focus on one task at a time."
+        },
+        {
+            "instruction": "How can I stay productive?",
+            "response": "Break large tasks into smaller steps, minimize distractions, and take regular breaks."
+        },
+        {
+            "instruction": "I want to learn Python",
+            "response": "Begin with variables, loops, and functions, then practice by building small projects."
+        },
+        {
+            "instruction": "I'm feeling stressed",
+            "response": "Take a few deep breaths, step away for a short break, and focus on one thing you can accomplish right now."
+        },
+        {
+            "instruction": "Suggest an evening routine",
+            "response": "Review your day, prepare a plan for tomorrow, relax, and try to get enough sleep."
+        },
+        {
+            "instruction": "Give me some motivation",
+            "response": "Small consistent efforts add up over time. Progress is made one step at a time."
+        }
+    ]
 
 # Step 10 - format_instruction_example (not yet solved)
 # TODO: implement
